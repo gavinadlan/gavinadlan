@@ -197,27 +197,91 @@ const lapIcon = (cx, cy, color) => `
 
 // ─────────────────────────────── cards ────────────────────────────────
 
+// Silver disco ball: lat/long mirror tiles projected onto a sphere, shaded by a light from the top-left.
+function discoBall(cx, cy, r) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const clamp = (v) => Math.max(-90, Math.min(90, v));
+  const L = (() => { const v = [-0.45, 0.55, 0.7], n = Math.hypot(...v); return v.map((x) => x / n); })();
+  const pt = (lat, lon) => [cx + r * Math.cos(rad(lat)) * Math.sin(rad(clamp(lon))), cy - r * Math.sin(rad(lat))];
+  let seed = 3;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  // The mirror pattern repeats every 10° of longitude, so sliding every tile 10° and
+  // looping gives a seamless spin. Each frame moves the tiles 2°.
+  const offsets = [0, 2, 4, 6, 8, 10];
+  const tiles = [];
+  let glint = 0;
+  for (let lat = -90; lat < 90; lat += 10) {
+    for (let lon = -100; lon < 90; lon += 10) {
+      const jitter = (rnd() - 0.5) * 60;
+      const frames = offsets.map((o) => {
+        const l0 = lon + o, l1 = lon + 10 + o;
+        const mLat = rad(lat + 5), mLon = rad(clamp((clamp(l0) + clamp(l1)) / 2));
+        const n = [Math.cos(mLat) * Math.sin(mLon), Math.sin(mLat), Math.cos(mLat) * Math.cos(mLon)];
+        const dot = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+        const g = Math.round(Math.max(40, Math.min(245, 70 + 150 * dot + jitter)));
+        const pts = [pt(lat, l0), pt(lat, l1), pt(lat + 10, l1), pt(lat + 10, l0)]
+          .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        return { pts, fill: `rgb(${g},${g},${Math.min(255, g + 8)})`, dot };
+      });
+      const tw = frames[0].dot > 0.4 && rnd() < 0.1;
+      tiles.push(`<polygon points="${frames[0].pts}" fill="${frames[0].fill}" stroke="#1B1B1F" stroke-width=".8"${tw ? ` class="tw" style="animation-delay:${((glint++ * 0.37) % 2.4).toFixed(2)}s"` : ''}><animate attributeName="points" dur="1.1s" repeatCount="indefinite" values="${frames.map((f) => f.pts).join(';')}"/><animate attributeName="fill" dur="1.1s" repeatCount="indefinite" values="${frames.map((f) => f.fill).join(';')}"/></polygon>`);
+    }
+  }
+  return `
+  <line x1="${cx}" y1="0" x2="${cx}" y2="${cy - r - 14}" stroke="#8C8C94" stroke-width="2"/>
+  <rect x="${cx - 12}" y="${cy - r - 18}" width="24" height="16" rx="3" fill="#B9B9C2"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#2A2A30"/>
+  <g clip-path="url(#ball)">${tiles.join('')}</g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#sheen)"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`;
+}
+
+// Four-point glare star.
+const star = (cx, cy, r, fill, delay) => `<path class="st" style="animation-delay:${delay}s" d="M${cx} ${cy - r} C${cx + r * 0.12} ${cy - r * 0.12} ${cx + r * 0.12} ${cy - r * 0.12} ${cx + r} ${cy} C${cx + r * 0.12} ${cy + r * 0.12} ${cx + r * 0.12} ${cy + r * 0.12} ${cx} ${cy + r} C${cx - r * 0.12} ${cy + r * 0.12} ${cx - r * 0.12} ${cy + r * 0.12} ${cx - r} ${cy} C${cx - r * 0.12} ${cy - r * 0.12} ${cx - r * 0.12} ${cy - r * 0.12} ${cx} ${cy - r} Z" fill="${fill}"/>`;
+
 function hero(a) {
-  const cx = 845, cy = 262, W = 440, H = 300;
-  const lanes = [0, 22, 44, 66].map((d) => stadium(cx, cy, W - d * 2, H - d * 2));
-  const run = stadium(cx, cy, W - 33 * 2, H - 33 * 2);
+  const cx = 805, cy = 250, r = 150;
+  const beam = (angle, color, len, spread, delay) =>
+    `<polygon class="bm" style="animation-delay:${delay}s" points="${cx},${cy} ${cx + len * Math.cos(((angle - spread) * Math.PI) / 180)},${cy + len * Math.sin(((angle - spread) * Math.PI) / 180)} ${cx + len * Math.cos(((angle + spread) * Math.PI) / 180)},${cy + len * Math.sin(((angle + spread) * Math.PI) / 180)}" fill="url(#beam-${color})"/>`;
+  let seed = 9;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const spots = Array.from({ length: 34 }, (_, i) => {
+    const x = 560 + rnd() * 430, y = 40 + rnd() * 470;
+    if (Math.hypot(x - cx, y - cy) < r + 18) return '';
+    const c = [P.aqua, P.pink, P.cream][i % 3];
+    return `<circle class="sp" style="animation-delay:${(rnd() * 3).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="${c}"/>`;
+  }).join('');
   const body = `
+  ${beam(40, 'aqua', 460, 9, 0)}
+  ${beam(95, 'pink', 420, 7, 1.2)}
+  ${beam(122, 'cream', 360, 6, 2.1)}
+  ${beam(-25, 'pink', 380, 6, 0.6)}
+  ${spots}
+  <g class="sway">${discoBall(cx, cy, r)}${star(cx - 78, cy - 70, 34, '#FFFFFF', 0)}${star(cx + 60, cy + 40, 18, '#FFFFFF', 1.1)}</g>
+  ${star(930, 70, 30, P.cream, 0.5)}
+  ${star(640, 120, 20, P.aqua, 1.6)}
+  ${star(700, 450, 24, P.pink, 0.9)}
   ${progress(0, P.cream, '#3A3A3A')}
-  <circle cx="990" cy="505" r="120" fill="${P.pink}"/>
-  <g transform="rotate(-14 ${cx} ${cy})">
-    <path d="${lanes[0]}" fill="${P.track}"/>
-    <path d="${stadium(cx, cy, W - 176, H - 176)}" fill="${P.aqua}"/>
-    ${lanes.slice(1).map((p) => `<path d="${p}" fill="none" stroke="${P.cream}" stroke-opacity=".75" stroke-width="2"/>`).join('')}
-    <path d="${stadium(cx, cy, W - 88 * 2, H - 88 * 2)}" fill="none" stroke="${P.cream}" stroke-width="2"/>
-    ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${cx - 6}" y="${cy + H / 2 - 88 + i * 14.7}" width="12" height="14.7" fill="${i % 2 ? P.ink : P.cream}"/><rect x="${cx + 6}" y="${cy + H / 2 - 88 + i * 14.7}" width="12" height="14.7" fill="${i % 2 ? P.cream : P.ink}"/>`).join('')}
-    <circle r="11" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="${run}"/></circle>
-  </g>
   ${M(54, 100, 16, P.aqua, `@${cfg.login} · year in code`)}
   ${D(48, 205, 108, P.cream, `${cfg.displayName}\u2019s`)}
   ${D(48, 310, 108, P.aqua, String(a.year))}
   ${D(48, 415, 108, P.cream, 'Wrapped')}
   ${D(54, 472, 24, '#BDBDBD', cfg.tagline, 'letter-spacing="0"')}`;
-  return card(1000, 520, P.ink, body);
+  const grad = (id, color) => `<radialGradient id="beam-${id}" cx="${cx}" cy="${cy}" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${color}" stop-opacity=".55"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
+  return card(1000, 520, P.ink, body, `
+  .sway { transform-origin: ${cx}px 0px; animation: sway 6s ease-in-out infinite; }
+  @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  .tw { animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 0%,70%,100% { fill-opacity: 1; } 80% { fill: #FFFFFF; } }
+  .sp { animation: sp 3s ease-in-out infinite; }
+  .st { transform-box: fill-box; transform-origin: center; animation: st 2.6s ease-in-out infinite; }
+  @keyframes st { 0%,100% { transform: scale(.35) rotate(0deg); opacity: .4; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  @keyframes sp { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+  .bm { animation: bm 4s ease-in-out infinite; }
+  @keyframes bm { 0%,100% { opacity: .35; } 50% { opacity: 1; } }`)
+    .replace('</clipPath>', `</clipPath>${grad('aqua', P.aqua)}${grad('pink', P.pink)}${grad('cream', P.cream)}
+    <clipPath id="ball"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+    <radialGradient id="sheen" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#000000" stop-opacity=".45"/></radialGradient>`);
 }
 
 function stats(a) {
@@ -234,7 +298,7 @@ function stats(a) {
   const third = (x, fill, label, big, sub, color = P.ink) => `
     ${tile(x, 400, 300, 240, fill)}
     ${M(x + 28, 448, 15, color, label)}
-    ${D(x + 24, 568, fit(big, 250, 100), color, big)}
+    ${D(x + 24, 568, fit(big, 238, 100, 0.6), color, big)}
     ${M(x + 28, 612, 12, color, sub)}`;
 
   // Row 3 — languages
@@ -249,7 +313,7 @@ function stats(a) {
   let lx = 30;
   const legend = a.langs.map((l, i) => {
     const label = `${l.name} ${l.pct}%`;
-    const r = `<rect x="${lx}" y="806" width="13" height="13" rx="3" fill="${segColors[i]}"/>${M(lx + 22, 818, 13, P.cream, label)}`;
+    const r = `<rect x="${lx}" y="806" width="13" height="13" rx="3" fill="${segColors[i]}"/>${M(lx + 22, 818, 13, P.ink, label)}`;
     lx += 22 + label.length * 9.4 + 30;
     return r;
   }).join('');
@@ -261,14 +325,14 @@ function stats(a) {
   const level = (c) => (c === 0 ? 0 : c <= maxC * 0.25 ? 0.35 : c <= maxC * 0.5 ? 0.55 : c <= maxC * 0.75 ? 0.8 : 1);
   const heat = a.days.map((x, i) => {
     const k = i + jan1, col = Math.floor(k / 7), row = k % 7, lv = level(x.count);
-    return `<circle cx="${(30 + col * cell + sz / 2).toFixed(1)}" cy="${(1000 + row * cell + sz / 2).toFixed(1)}" r="${(sz / 2).toFixed(1)}" fill="${lv ? P.aqua : P.dark}" ${lv ? `opacity="${lv}"` : ''}/>`;
+    return `<circle cx="${(30 + col * cell + sz / 2).toFixed(1)}" cy="${(1000 + row * cell + sz / 2).toFixed(1)}" r="${(sz / 2).toFixed(1)}" fill="${lv ? P.cobalt : '#E2DCCF'}" ${lv ? `opacity="${lv}"` : ''}/>`;
   }).join('');
 
   const [pName, pLine] = personality(a);
   const toLabel = `1 Jan to ${short(a.to.toISOString().slice(0, 10))} ${a.year}`;
 
   const body = `
-  ${progress(1, P.cream, '#3A3A3A')}
+  ${progress(1, P.ink, '#CFC9BC')}
   ${tile(30, 60, 590, 320, P.aqua)}
   ${M(60, 108, 15, P.ink, 'Contributions')}
   ${D(54, 222, fit(fmt(a.total), 520, 130), P.ink, fmt(a.total), 'style="font-weight:800"')}
@@ -281,19 +345,19 @@ function stats(a) {
   ${third(30, P.lilac, 'Peak month', MONTHS[a.topMonth], `${fmt(a.byMonth[a.topMonth])} contributions`)}
   ${third(350, P.orange, 'Go-to day', DAYS[a.topDay].slice(0, 3), `${fmt(a.byDay[a.topDay])} on ${DAYS[a.topDay]}s`)}
   ${third(670, P.cobalt, 'Stars collected', fmt(a.stars), `Across ${a.publicRepos} public repos`, P.cream)}
-  ${lapIcon(915, 446, P.aqua)}
-  ${M(34, 724, 15, P.cream, 'Your top genres')}
-  ${a.langs[0] ? D(966, 728, 46, P.cream, a.langs[0].name, 'text-anchor="end"') : ''}
+  ${star(928, 446, 24, P.aqua, 0)}
+  ${M(34, 724, 15, P.ink, 'Your top genres')}
+  ${a.langs[0] ? D(966, 728, 46, P.ink, a.langs[0].name, 'text-anchor="end"') : ''}
   <g clip-path="url(#bar)">${seg}</g>
   ${legend}
-  <rect x="32" y="854" width="936" height="82" rx="41" fill="none" stroke="${P.cream}" stroke-width="3"/>
-  ${M(72, 901, 14, P.cream, 'Your coding persona')}
-  ${D(928, 910, fit(pName, 520, 44), P.cream, pName, 'text-anchor="end"')}
-  ${D(500, 974, 22, '#BDBDBD', pLine, 'text-anchor="middle" letter-spacing="0"')}
+  <rect x="32" y="854" width="936" height="82" rx="41" fill="none" stroke="${P.ink}" stroke-width="3"/>
+  ${M(72, 901, 14, P.ink, 'Your coding persona')}
+  ${D(928, 910, fit(pName, 520, 44), P.ink, pName, 'text-anchor="end"')}
+  ${D(500, 974, 22, '#4A4741', pLine, 'text-anchor="middle" letter-spacing="0"')}
   ${heat}
-  ${M(34, 1172, 12, P.grey, `github.com/${cfg.login}`)}
-  ${M(966, 1172, 12, P.grey, `${a.demo ? 'Demo data · ' : ''}${toLabel}`, 'text-anchor="end"')}`;
-  return card(1000, 1200, P.ink, body)
+  ${M(34, 1172, 12, '#7A766E', `github.com/${cfg.login}`)}
+  ${M(966, 1172, 12, '#7A766E', `${a.demo ? 'Demo data · ' : ''}${toLabel}`, 'text-anchor="end"')}`;
+  return card(1000, 1200, P.cream, body)
     .replace('</clipPath>', '</clipPath><clipPath id="bar"><rect x="30" y="752" width="940" height="26" rx="13"/></clipPath>');
 }
 
