@@ -14,8 +14,8 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 const P = {
-  ink: '#121212', cream: '#F3EFE6', lime: '#CDF564', pink: '#F574A2', lilac: '#C4B5FD',
-  orange: '#FF6B3D', purple: '#4100F5', grey: '#9A9A9A', dark: '#262626',
+  ink: '#121212', cream: '#F3EFE6', aqua: '#3DF5D0', pink: '#F574A2', lilac: '#C4B5FD',
+  orange: '#FF6B3D', cobalt: '#1733E6', track: '#E8553A', grey: '#9A9A9A', dark: '#262626',
 };
 
 // ──────────────────────────────── data ────────────────────────────────
@@ -185,30 +185,39 @@ function progress(idx, on, off, n = 4) {
     `<rect x="${(x0 + i * (sw + gap)).toFixed(1)}" y="26" width="${sw.toFixed(1)}" height="4" rx="2" fill="${i <= idx ? on : off}"/>`).join('');
 }
 
-const sparkle = (cx, cy, r, fill, cls = '') =>
-  `<path class="${cls}" d="M${cx} ${cy - r} C${cx + r * 0.12} ${cy - r * 0.12} ${cx + r * 0.12} ${cy - r * 0.12} ${cx + r} ${cy} C${cx + r * 0.12} ${cy + r * 0.12} ${cx + r * 0.12} ${cy + r * 0.12} ${cx} ${cy + r} C${cx - r * 0.12} ${cy + r * 0.12} ${cx - r * 0.12} ${cy + r * 0.12} ${cx - r} ${cy} C${cx - r * 0.12} ${cy - r * 0.12} ${cx - r * 0.12} ${cy - r * 0.12} ${cx} ${cy - r} Z" fill="${fill}"/>`;
+// Running-track motif (a nod to RaceGo): stadium outline as a path.
+const stadium = (cx, cy, w, h) => {
+  const r = h / 2, x = cx - w / 2, y = cy - h / 2;
+  return `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`;
+};
+const lapIcon = (cx, cy, color) => `
+  <path d="${stadium(cx, cy, 56, 30)}" fill="none" stroke="${color}" stroke-width="3"/>
+  <path d="${stadium(cx, cy, 36, 12)}" fill="none" stroke="${color}" stroke-width="2" opacity=".6"/>
+  <circle r="5" fill="${color}"><animateMotion dur="3s" repeatCount="indefinite" path="${stadium(cx, cy, 56, 30)}"/></circle>`;
 
 // ─────────────────────────────── cards ────────────────────────────────
 
 function hero(a) {
+  const cx = 845, cy = 262, W = 440, H = 300;
+  const lanes = [0, 22, 44, 66].map((d) => stadium(cx, cy, W - d * 2, H - d * 2));
+  const run = stadium(cx, cy, W - 33 * 2, H - 33 * 2);
   const body = `
   ${progress(0, P.cream, '#3A3A3A')}
-  <circle class="fl1" cx="850" cy="190" r="150" fill="${P.lime}"/>
-  <circle cx="990" cy="560" r="200" fill="${P.pink}"/>
-  <g class="fl2"><rect x="640" y="300" width="150" height="150" rx="26" fill="${P.purple}" transform="rotate(-12 715 375)"/></g>
-  ${sparkle(905, 340, 46, P.cream, 'spk')}
-  ${M(54, 100, 16, P.lime, `GitHub Wrapped · @${cfg.login}`)}
+  <circle cx="990" cy="505" r="120" fill="${P.pink}"/>
+  <g transform="rotate(-14 ${cx} ${cy})">
+    <path d="${lanes[0]}" fill="${P.track}"/>
+    <path d="${stadium(cx, cy, W - 176, H - 176)}" fill="${P.aqua}"/>
+    ${lanes.slice(1).map((p) => `<path d="${p}" fill="none" stroke="${P.cream}" stroke-opacity=".75" stroke-width="2"/>`).join('')}
+    <path d="${stadium(cx, cy, W - 88 * 2, H - 88 * 2)}" fill="none" stroke="${P.cream}" stroke-width="2"/>
+    ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${cx - 6}" y="${cy + H / 2 - 88 + i * 14.7}" width="12" height="14.7" fill="${i % 2 ? P.ink : P.cream}"/><rect x="${cx + 6}" y="${cy + H / 2 - 88 + i * 14.7}" width="12" height="14.7" fill="${i % 2 ? P.cream : P.ink}"/>`).join('')}
+    <circle r="11" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="${run}"/></circle>
+  </g>
+  ${M(54, 100, 16, P.aqua, `@${cfg.login} · year in code`)}
   ${D(48, 205, 108, P.cream, `${cfg.displayName}\u2019s`)}
-  ${D(48, 310, 108, P.lime, String(a.year))}
+  ${D(48, 310, 108, P.aqua, String(a.year))}
   ${D(48, 415, 108, P.cream, 'Wrapped')}
   ${D(54, 472, 24, '#BDBDBD', cfg.tagline, 'letter-spacing="0"')}`;
-  return card(1000, 520, P.ink, body, `
-  .fl1 { animation: f1 7s ease-in-out infinite; }
-  .fl2 { animation: f2 6s ease-in-out infinite; }
-  .spk { transform-box: fill-box; transform-origin: center; animation: sp 9s linear infinite; }
-  @keyframes f1 { 50% { transform: translate(-10px, 12px); } }
-  @keyframes f2 { 50% { transform: translate(8px, -12px); } }
-  @keyframes sp { to { transform: rotate(360deg); } }`);
+  return card(1000, 520, P.ink, body);
 }
 
 function stats(a) {
@@ -229,7 +238,7 @@ function stats(a) {
     ${M(x + 28, 612, 12, color, sub)}`;
 
   // Row 3 — languages
-  const segColors = [P.lime, P.pink, P.lilac, P.orange, P.grey];
+  const segColors = [P.aqua, P.pink, P.lilac, P.orange, P.grey];
   let sx = 30;
   const seg = a.langs.map((l, i) => {
     const w = Math.max(4, (l.pct / 100) * 940);
@@ -252,7 +261,7 @@ function stats(a) {
   const level = (c) => (c === 0 ? 0 : c <= maxC * 0.25 ? 0.35 : c <= maxC * 0.5 ? 0.55 : c <= maxC * 0.75 ? 0.8 : 1);
   const heat = a.days.map((x, i) => {
     const k = i + jan1, col = Math.floor(k / 7), row = k % 7, lv = level(x.count);
-    return `<rect x="${(30 + col * cell).toFixed(1)}" y="${(1000 + row * cell).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="3" fill="${lv ? P.lime : P.dark}" ${lv ? `opacity="${lv}"` : ''}/>`;
+    return `<circle cx="${(30 + col * cell + sz / 2).toFixed(1)}" cy="${(1000 + row * cell + sz / 2).toFixed(1)}" r="${(sz / 2).toFixed(1)}" fill="${lv ? P.aqua : P.dark}" ${lv ? `opacity="${lv}"` : ''}/>`;
   }).join('');
 
   const [pName, pLine] = personality(a);
@@ -260,7 +269,7 @@ function stats(a) {
 
   const body = `
   ${progress(1, P.cream, '#3A3A3A')}
-  ${tile(30, 60, 590, 320, P.lime)}
+  ${tile(30, 60, 590, 320, P.aqua)}
   ${M(60, 108, 15, P.ink, 'Contributions')}
   ${D(54, 222, fit(fmt(a.total), 520, 130), P.ink, fmt(a.total), 'style="font-weight:800"')}
   ${bars}
@@ -269,24 +278,22 @@ function stats(a) {
   ${D(662, 236, 130, P.ink, String(a.longest), 'style="font-weight:800"')}
   ${D(668, 292, 30, P.ink, a.longest === 1 ? 'day in a row' : 'days in a row')}
   ${M(668, 350, 12, P.ink, `Current streak: ${a.current} ${a.current === 1 ? 'day' : 'days'}`)}
-  ${third(30, P.lilac, 'Best month', MONTHS[a.topMonth], `${fmt(a.byMonth[a.topMonth])} contributions`)}
-  ${third(350, P.orange, 'Best day', DAYS[a.topDay].slice(0, 3), `${fmt(a.byDay[a.topDay])} on ${DAYS[a.topDay]}s`)}
-  ${third(670, P.purple, 'Stars', fmt(a.stars), `Across ${a.publicRepos} public repos`, P.cream)}
-  ${sparkle(920, 452, 26, P.lime, 'spk')}
-  ${M(34, 724, 15, P.cream, 'Top languages')}
+  ${third(30, P.lilac, 'Peak month', MONTHS[a.topMonth], `${fmt(a.byMonth[a.topMonth])} contributions`)}
+  ${third(350, P.orange, 'Go-to day', DAYS[a.topDay].slice(0, 3), `${fmt(a.byDay[a.topDay])} on ${DAYS[a.topDay]}s`)}
+  ${third(670, P.cobalt, 'Stars collected', fmt(a.stars), `Across ${a.publicRepos} public repos`, P.cream)}
+  ${lapIcon(915, 446, P.aqua)}
+  ${M(34, 724, 15, P.cream, 'Your top genres')}
   ${a.langs[0] ? D(966, 728, 46, P.cream, a.langs[0].name, 'text-anchor="end"') : ''}
   <g clip-path="url(#bar)">${seg}</g>
   ${legend}
   <rect x="32" y="854" width="936" height="82" rx="41" fill="none" stroke="${P.cream}" stroke-width="3"/>
-  ${M(72, 901, 14, P.cream, 'Coding personality')}
+  ${M(72, 901, 14, P.cream, 'Your coding persona')}
   ${D(928, 910, fit(pName, 520, 44), P.cream, pName, 'text-anchor="end"')}
   ${D(500, 974, 22, '#BDBDBD', pLine, 'text-anchor="middle" letter-spacing="0"')}
   ${heat}
   ${M(34, 1172, 12, P.grey, `github.com/${cfg.login}`)}
   ${M(966, 1172, 12, P.grey, `${a.demo ? 'Demo data · ' : ''}${toLabel}`, 'text-anchor="end"')}`;
-  return card(1000, 1200, P.ink, body, `
-  .spk { transform-box: fill-box; transform-origin: center; animation: sp 6s ease-in-out infinite; }
-  @keyframes sp { 50% { transform: rotate(45deg) scale(.85); } }`)
+  return card(1000, 1200, P.ink, body)
     .replace('</clipPath>', '</clipPath><clipPath id="bar"><rect x="30" y="752" width="940" height="26" rx="13"/></clipPath>');
 }
 
@@ -296,33 +303,31 @@ function projects(a) {
     const commits = a.commitsByRepo[p.repo.toLowerCase()];
     const meta = commits ? `${p.stack} · ${fmt(commits)} commits in ${a.year}` : p.stack;
     return `
-    ${D(50, y + 46, 56, P.lime, String(i + 1), 'style="font-weight:800"')}
+    ${D(50, y + 46, 56, P.aqua, String(i + 1), 'style="font-weight:800"')}
     ${D(110, y + 36, 38, P.cream, p.name)}
     ${D(112, y + 68, 19, P.cream, clip(p.about, 44), 'opacity=".85" letter-spacing="0"')}
-    ${M(112, y + 96, 12, P.lime, clip(meta, 46))}`;
+    ${M(112, y + 96, 12, P.aqua, clip(meta, 46))}`;
   }).join('');
 
   const nums = [
-    [fmt(a.active), 'Days you shipped code'],
-    [fmt(a.prs), 'Pull requests opened'],
+    [fmt(a.active), 'Days with commits'],
+    [fmt(a.prs), 'Pull requests'],
     [fmt(a.reviews), 'Code reviews'],
-    [fmt(a.best.count), a.best.date ? `On ${short(a.best.date)}, your biggest day` : 'Your biggest day'],
+    [fmt(a.best.count), a.best.date ? `On ${short(a.best.date)}, your peak day` : 'Your peak day'],
   ].map(([n, l], i) => {
     const y = 178 + i * 108;
     return `${D(586, y + 40, 62, P.cream, n, 'style="font-weight:800"')}${M(590, y + 70, 12, P.cream, l, 'opacity=".8"')}`;
   }).join('');
 
   const body = `
-  ${progress(2, P.cream, '#6A4DF8')}
-  <circle cx="1000" cy="0" r="210" fill="#5A2BFF"/>
-  ${sparkle(930, 80, 30, P.lime, 'spk')}
-  ${M(54, 108, 15, P.cream, 'Featured projects', 'opacity=".85"')}
-  ${M(590, 108, 15, P.cream, 'By the numbers', 'opacity=".85"')}
+  ${progress(2, P.cream, '#4E66F0')}
+  ${[0, 26, 52, 78].map((d) => `<path d="${stadium(1000, 0, 360 - d * 2, 260 - d * 2)}" fill="none" stroke="#FFFFFF" stroke-opacity="${0.12 + d / 400}" stroke-width="2"/>`).join('')}
+  <circle r="8" fill="${P.aqua}"><animateMotion dur="6s" repeatCount="indefinite" path="${stadium(1000, 0, 308, 208)}"/></circle>
+  ${M(54, 108, 15, P.cream, 'On repeat · featured projects', 'opacity=".85"')}
+  ${M(590, 108, 15, P.cream, 'Your year in numbers', 'opacity=".85"')}
   ${items}
   ${nums}`;
-  return card(1000, 640, P.purple, body, `
-  .spk { transform-box: fill-box; transform-origin: center; animation: sp 8s linear infinite; }
-  @keyframes sp { to { transform: rotate(360deg); } }`);
+  return card(1000, 640, P.cobalt, body);
 }
 
 function career() {
@@ -344,11 +349,11 @@ function career() {
   let y = 196;
   let body = `
   ${progress(3, P.ink, '#CFC9BC')}
-  ${M(54, 100, 15, '#4A4741', 'All time')}
+  ${M(54, 100, 15, '#4A4741', 'The journey so far')}
   ${D(50, 162, 56, P.ink, 'Most played, career edition')}
   <rect x="54" y="194" width="892" height="2" fill="${P.ink}"/>`;
   jobs.forEach((c, i) => {
-    body += row(y, String(i + 1).padStart(2, '0'), c.name, `${c.role} · ${c.period}`, c.now ? { text: 'Now', fill: P.lime } : null);
+    body += row(y, String(i + 1).padStart(2, '0'), c.name, `${c.role} · ${c.period}`, c.now ? { text: 'Now', fill: P.aqua } : null);
     y += 78;
   });
   if (hl.length) {

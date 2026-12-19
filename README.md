@@ -1,7 +1,7 @@
-<!-- Cards in wrapped/cards are rebuilt daily by .github/workflows/wrapped.yml. Edit wrapped/config.json to change the text. -->
+<!-- Heads up: wrapped/cards/*.svg are generated. Change the wording in wrapped/config.json; the Profile Wrapped workflow redraws them every night. -->
 
 <div align="center">
-  <img src="wrapped/cards/hero.svg" width="100%" alt="Gavin's GitHub Wrapped" />
+  <img src="wrapped/cards/hero.svg" width="100%" alt="Gavin's 2026 Wrapped" />
 </div>
 
 <p align="center">
@@ -23,51 +23,46 @@
 <br />
 
 <details>
-<summary><b>About me, the Go version</b></summary>
+<summary><b>👤 Who's playing? (TypeScript edition)</b></summary>
 <br>
 
-```go
-package main
-
-import "fmt"
-
-type Engineer struct {
-    Name         string
-    Role         string
-    Company      string
-    Education    string
-    Interests    []string
-    CurrentFocus string
+```ts
+interface Developer {
+  name: string;
+  role: string;
+  basedIn: string;
+  currentlyAt: { company: string; since: string };
+  studied: string;
+  enjoys: readonly string[];
+  nowBuilding: string;
 }
 
-func main() {
-    me := Engineer{
-        Name:      "Gavin Adlan Hidayat",
-        Role:      "Software Engineer (Backend)",
-        Company:   "PT Best Mark Indonesia",
-        Education: "Informatics @ Universitas Esa Unggul, Cum Laude",
-        Interests: []string{
-            "Backend Engineering",
-            "Payments & Ledgers",
-            "High-Concurrency Systems",
-            "Cloud & CI/CD",
-            "AI-Powered Products",
-            "Web3 & Smart Contracts",
-        },
-        CurrentFocus: "Shipping APIs that survive ticket wars 🏁",
-    }
-    fmt.Printf("Hello, World! I'm %s\n", me.Name)
-}
+export const gavin: Developer = {
+  name: "Gavin Adlan Hidayat",
+  role: "Software Engineer (Backend)",
+  basedIn: "Jakarta, Indonesia",
+  currentlyAt: { company: "PT Best Mark Indonesia", since: "Mar 2026" },
+  studied: "Informatics @ Universitas Esa Unggul, Cum Laude",
+  enjoys: [
+    "Backend & API design",
+    "Payments, ledgers & idempotency",
+    "Systems that survive traffic spikes",
+    "Cloud, Docker & CI/CD",
+    "AI-powered products",
+    "Web3 & smart contracts",
+  ],
+  nowBuilding: "APIs that don't oversell on flash-sale day 🏁",
+};
 ```
 
 </details>
 
 <details>
-<summary><b>Tech stack</b></summary>
+<summary><b>🎛️ The setup</b></summary>
 <br>
 
 <details open>
-<summary><b>🧩 Languages</b></summary>
+<summary><b>Languages</b></summary>
 <br>
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -82,7 +77,7 @@ func main() {
 </details>
 
 <details open>
-<summary><b>🛠️ Frameworks & Libraries</b></summary>
+<summary><b>Frameworks</b></summary>
 <br>
 
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
@@ -100,7 +95,7 @@ func main() {
 </details>
 
 <details open>
-<summary><b>🗄️ Databases & Infrastructure</b></summary>
+<summary><b>Data & cloud</b></summary>
 <br>
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -117,7 +112,7 @@ func main() {
 </details>
 
 <details open>
-<summary><b>🧰 Tools & Others</b></summary>
+<summary><b>Tooling</b></summary>
 <br>
 
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
@@ -134,7 +129,7 @@ func main() {
 <br />
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=gavinadlan&style=flat-square&color=121212&label=profile+views" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=gavinadlan&style=flat-square&color=3DF5D0&label=listeners" alt="Profile views" />
   <br />
-  <sub>Wrapped cards refresh every day via GitHub Actions.</sub>
+  <sub>Cards redraw themselves every night from my latest GitHub activity.</sub>
 </p>
