@@ -8,23 +8,22 @@
   .x { font-weight: 800; }
   .m { font-family: 'WM', 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; letter-spacing: 0.12em; }
   
-  .fl1 { animation: f1 7s ease-in-out infinite; }
-  .fl2 { animation: f2 6s ease-in-out infinite; }
-  .spk { transform-box: fill-box; transform-origin: center; animation: sp 9s linear infinite; }
-  @keyframes f1 { 50% { transform: translate(-10px, 12px); } }
-  @keyframes f2 { 50% { transform: translate(8px, -12px); } }
-  @keyframes sp { to { transform: rotate(360deg); } }
 </style></defs>
 <g clip-path="url(#k)"><rect width="1000" height="520" fill="#121212"/>
 
   <rect x="36.0" y="26" width="224.5" height="4" rx="2" fill="#F3EFE6"/><rect x="270.5" y="26" width="224.5" height="4" rx="2" fill="#3A3A3A"/><rect x="505.0" y="26" width="224.5" height="4" rx="2" fill="#3A3A3A"/><rect x="739.5" y="26" width="224.5" height="4" rx="2" fill="#3A3A3A"/>
-  <circle class="fl1" cx="850" cy="190" r="150" fill="#CDF564"/>
-  <circle cx="990" cy="560" r="200" fill="#F574A2"/>
-  <g class="fl2"><rect x="640" y="300" width="150" height="150" rx="26" fill="#4100F5" transform="rotate(-12 715 375)"/></g>
-  <path class="spk" d="M905 294 C910.52 334.48 910.52 334.48 951 340 C910.52 345.52 910.52 345.52 905 386 C899.48 345.52 899.48 345.52 859 340 C899.48 334.48 899.48 334.48 905 294 Z" fill="#F3EFE6"/>
-  <text class="m" x="54" y="100" font-size="16" fill="#CDF564" >GITHUB WRAPPED · @GAVINADLAN</text>
+  <circle cx="990" cy="505" r="120" fill="#F574A2"/>
+  <g transform="rotate(-14 845 262)">
+    <path d="M775 112 H915 A150 150 0 0 1 915 412 H775 A150 150 0 0 1 775 112 Z" fill="#E8553A"/>
+    <path d="M775 200 H915 A62 62 0 0 1 915 324 H775 A62 62 0 0 1 775 200 Z" fill="#3DF5D0"/>
+    <path d="M775 134 H915 A128 128 0 0 1 915 390 H775 A128 128 0 0 1 775 134 Z" fill="none" stroke="#F3EFE6" stroke-opacity=".75" stroke-width="2"/><path d="M775 156 H915 A106 106 0 0 1 915 368 H775 A106 106 0 0 1 775 156 Z" fill="none" stroke="#F3EFE6" stroke-opacity=".75" stroke-width="2"/><path d="M775 178 H915 A84 84 0 0 1 915 346 H775 A84 84 0 0 1 775 178 Z" fill="none" stroke="#F3EFE6" stroke-opacity=".75" stroke-width="2"/>
+    <path d="M775 200 H915 A62 62 0 0 1 915 324 H775 A62 62 0 0 1 775 200 Z" fill="none" stroke="#F3EFE6" stroke-width="2"/>
+    <rect x="839" y="324" width="12" height="14.7" fill="#F3EFE6"/><rect x="851" y="324" width="12" height="14.7" fill="#121212"/><rect x="839" y="338.7" width="12" height="14.7" fill="#121212"/><rect x="851" y="338.7" width="12" height="14.7" fill="#F3EFE6"/><rect x="839" y="353.4" width="12" height="14.7" fill="#F3EFE6"/><rect x="851" y="353.4" width="12" height="14.7" fill="#121212"/><rect x="839" y="368.1" width="12" height="14.7" fill="#121212"/><rect x="851" y="368.1" width="12" height="14.7" fill="#F3EFE6"/><rect x="839" y="382.8" width="12" height="14.7" fill="#F3EFE6"/><rect x="851" y="382.8" width="12" height="14.7" fill="#121212"/><rect x="839" y="397.5" width="12" height="14.7" fill="#121212"/><rect x="851" y="397.5" width="12" height="14.7" fill="#F3EFE6"/>
+    <circle r="11" fill="#121212" stroke="#F3EFE6" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="M775 145 H915 A117 117 0 0 1 915 379 H775 A117 117 0 0 1 775 145 Z"/></circle>
+  </g>
+  <text class="m" x="54" y="100" font-size="16" fill="#3DF5D0" >@GAVINADLAN · YEAR IN CODE</text>
   <text class="d" x="48" y="205" font-size="108" fill="#F3EFE6" >Gavin’s</text>
-  <text class="d" x="48" y="310" font-size="108" fill="#CDF564" >2026</text>
+  <text class="d" x="48" y="310" font-size="108" fill="#3DF5D0" >2026</text>
   <text class="d" x="48" y="415" font-size="108" fill="#F3EFE6" >Wrapped</text>
-  <text class="d" x="54" y="472" font-size="24" fill="#BDBDBD" letter-spacing="0">Software Engineer, backend at Best Mark Indonesia. Jakarta.</text>
+  <text class="d" x="54" y="472" font-size="24" fill="#BDBDBD" letter-spacing="0">Software Engineer based in Jakarta, Indonesia.</text>
 </g></svg>
