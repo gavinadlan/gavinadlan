@@ -1,86 +1,140 @@
-<h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=35&center=true&vCenter=true&width=500&height=70&duration=4000&lines=Hi+There!+👋;+I'm+Gavin+Adlan!" />
-</h1>
+<!-- Cards in wrapped/cards are rebuilt daily by .github/workflows/wrapped.yml. Edit wrapped/config.json to change the text. -->
 
-<h3 align="center">A Passionate Software Engineer from Indonesia 🇮🇩</h3>
+<div align="center">
+  <img src="wrapped/cards/hero.svg" width="100%" alt="Gavin's GitHub Wrapped" />
+</div>
 
 <p align="center">
-🚀 Front-End Focused, Curious About Back-End, and Eager to Build Amazing Software Solutions.
+  <a href="https://www.linkedin.com/in/gavinadlan/"><b>LinkedIn</b></a> ·
+  <a href="https://gavinadlan.my.id"><b>Website</b></a> ·
+  <a href="https://www.instagram.com/gavin_adlan"><b>Instagram</b></a> ·
+  <a href="https://x.com/gavin_adlan"><b>X</b></a> ·
+  <a href="mailto:gavinadlanhid@gmail.com"><b>Email</b></a>
 </p>
 
-<br/>
-
 <div align="center">
-  🧠 Exploring <strong>Web3, Blockchain Architecture, and Smart Contracts</strong>.<br/>
-  📬 Open for freelance projects & collaborations.<br/>
-  🎯 Growing as a Software Engineer across Web2 & Web3.
+  <img src="wrapped/cards/stats.svg" width="100%" alt="GitHub stats this year: contributions, streak, best month, best day, stars, top languages and coding personality" />
+  <br /><br />
+  <img src="wrapped/cards/projects.svg" width="100%" alt="Featured projects: RaceGo, Kantongin and StockAI, plus this year's numbers" />
+  <br /><br />
+  <img src="wrapped/cards/career.svg" width="100%" alt="Career: Best Mark Indonesia and BPJS Kesehatan. Highlights: IBM x Hacktiv8 Top 20 finalist, Informatics at Universitas Esa Unggul" />
 </div>
 
-<br/>
+<br />
 
-<div align="center"> 
-  <a href="mailto:gavinadlanhid@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-333333?style=for-the-badge&logo=gmail&logoColor=red" />
-  </a>
-  <a href="https://www.linkedin.com/in/gavinadlan/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://www.instagram.com/gavin_adlan" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-  </a>
-  <a href="https://x.com/gavin_adlan" target="_blank">
-    <img src="https://img.shields.io/badge/X-1DA1F2?style=for-the-badge&logo=x&logoColor=white" />
-  </a>
-</div>
-
----
-
-<h2 align="center">⚒️ Languages-Frameworks-Tools ⚒️</h2>
-<br/>
-
-<div align="center">
-    <!-- Programming Languages -->
-    <img src="https://cdn.icon-icons.com/icons2/2415/PNG/512/javascript_original_logo_icon_146455.png" title="JavaScript" alt="JavaScript" width="40" height="40"/>
-    <img src="https://cdn.iconscout.com/icon/free/png-256/free-typescript-3521772-2945272.png" title="TypeScript" alt="TypeScript" width="40" height="40"/>
-    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" title="Python" alt="Python" width="40" height="40"/>
-    <img src="https://cdn.iconscout.com/icon/free/png-256/free-php-2038871-1720084.png" title="PHP" alt="PHP" width="40" height="40"/>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Dart_logo.png/600px-Dart_logo.png?20220718193800" title="Dart" alt="Dart" width="40" height="40"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" title="Go" alt="Go" width="40" height="40"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" title="Swift" alt="Swift" width="40" height="40"/>
-    <br/><br/>
-    <!-- Frameworks & Libraries -->
-    <img src="https://cdn4.iconfinder.com/data/icons/logos-3/600/React.js_logo-512.png" title="ReactJS" alt="ReactJS" width="40" height="40"/>
-    <img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/nextjs-colored-dark.svg" title="NextJS" alt="NextJS" width="40" height="40"/>
-    <img src="https://cdn.iconscout.com/icon/free/png-256/free-vue-282497.png?f=webp" title="VueJS" alt="VueJS" width="40" height="40"/>
-    <img src="https://cdn.iconscout.com/icon/free/png-256/free-node-js-1174925.png" title="Node.js" alt="Node.js" width="40" height="40"/>
-    <img src="https://cdn.worldvectorlogo.com/logos/laravel-2.svg" title="Laravel" alt="Laravel" width="40" height="40"/>
-    <img src="https://storage.googleapis.com/cms-storage-bucket/4fd5520fe28ebf839174.svg" title="Flutter" alt="Flutter" width="40" height="40"/>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" title="Tailwind CSS" alt="Tailwind CSS" width="40" height="40"/>
-    <br/><br/>
-    <!-- Database & Cloud -->
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" title="PostgreSQL" alt="PostgreSQL" width="40" height="40"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" title="MongoDB" alt="MongoDB" width="40" height="40"/>
-    <img src="https://www.svgrepo.com/show/354210/prisma.svg" title="Prisma" alt="Prisma" width="40" height="40"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" title="Docker" alt="Docker" width="40" height="40"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" title="Firebase" alt="Firebase" width="40" height="40"/>
-    <img src="https://www.vectorlogo.zone/logos/supabase/supabase-icon.svg" title="Supabase" alt="Supabase" width="40" height="40"/>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/1024px-Amazon_Web_Services_Logo.svg.png" title="AWS" alt="AWS" width="40" height="40"/>
-</div>
-
-<br/>
-<hr/>
-
-<h2 align="center">⚡ Stats ⚡</h2>
+<details>
+<summary><b>About me, the Go version</b></summary>
 <br>
-<div align=center>
-  <a href="#" title="Go to Source">
-    <img width=390 src="https://github-readme-streak-stats-salesp07.vercel.app/?user=gavinadlan&count_private=true&theme=react&border_radius=10" alt="streak stats"/>
-  </a>
-  <a href="#" title="Go to Source">
-    <img width=390 src="https://github-readme-stats-eight-theta.vercel.app/api?username=gavinadlan&count_private=true&show_icons=true&theme=react&rank_icon=github&border_radius=10" alt="readme stats" />
-  </a>
-  <br>
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=gavinadlan&theme=react-dark&bg_color=20232a&hide_border=true" width="100%"/>
-</div>
 
-<img align="right" src="https://visitor-badge.laobi.icu/badge?page_id=gavinadlan.gavinadlan" />
+```go
+package main
+
+import "fmt"
+
+type Engineer struct {
+    Name         string
+    Role         string
+    Company      string
+    Education    string
+    Interests    []string
+    CurrentFocus string
+}
+
+func main() {
+    me := Engineer{
+        Name:      "Gavin Adlan Hidayat",
+        Role:      "Software Engineer (Backend)",
+        Company:   "PT Best Mark Indonesia",
+        Education: "Informatics @ Universitas Esa Unggul, Cum Laude",
+        Interests: []string{
+            "Backend Engineering",
+            "Payments & Ledgers",
+            "High-Concurrency Systems",
+            "Cloud & CI/CD",
+            "AI-Powered Products",
+            "Web3 & Smart Contracts",
+        },
+        CurrentFocus: "Shipping APIs that survive ticket wars 🏁",
+    }
+    fmt.Printf("Hello, World! I'm %s\n", me.Name)
+}
+```
+
+</details>
+
+<details>
+<summary><b>Tech stack</b></summary>
+<br>
+
+<details open>
+<summary><b>🧩 Languages</b></summary>
+<br>
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
+
+</details>
+
+<details open>
+<summary><b>🛠️ Frameworks & Libraries</b></summary>
+<br>
+
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+
+</details>
+
+<details open>
+<summary><b>🗄️ Databases & Infrastructure</b></summary>
+<br>
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+
+</details>
+
+<details open>
+<summary><b>🧰 Tools & Others</b></summary>
+<br>
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![k6](https://img.shields.io/badge/k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
+![Midtrans](https://img.shields.io/badge/Midtrans-002855?style=for-the-badge&logoColor=white)
+![IBM Granite](https://img.shields.io/badge/IBM_Granite-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
+
+</details>
+
+</details>
+
+<br />
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=gavinadlan&style=flat-square&color=121212&label=profile+views" alt="Profile views" />
+  <br />
+  <sub>Wrapped cards refresh every day via GitHub Actions.</sub>
+</p>

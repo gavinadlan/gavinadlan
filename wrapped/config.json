@@ -1,0 +1,53 @@
+{
+  "login": "gavinadlan",
+  "displayName": "Gavin",
+  "tagline": "Software Engineer, backend at Best Mark Indonesia. Jakarta.",
+  "year": null,
+  "featured": [
+    {
+      "repo": "racego",
+      "name": "RaceGo",
+      "about": "Race ticketing built to survive ticket wars",
+      "stack": "Go · Next.js · Redis"
+    },
+    {
+      "repo": "Kantongin",
+      "name": "Kantongin",
+      "about": "Money tracker: receipt scan, bill splitting",
+      "stack": "Expo · Supabase · Gemini"
+    },
+    {
+      "repo": "granite-stock-chat",
+      "name": "StockAI",
+      "about": "AI stock assistant powered by IBM Granite",
+      "stack": "React · AWS Lambda"
+    }
+  ],
+  "career": [
+    {
+      "name": "Best Mark Indonesia",
+      "role": "Backend Developer",
+      "period": "Mar 2026 to now",
+      "now": true
+    },
+    {
+      "name": "BPJS Kesehatan",
+      "role": "Software Engineer Intern",
+      "period": "Apr to Aug 2025"
+    }
+  ],
+  "highlights": [
+    {
+      "name": "IBM x Hacktiv8",
+      "tag": "Award",
+      "detail": "Top 20 of 1,600+ projects, SDI Capstone",
+      "period": "Jan 2026"
+    },
+    {
+      "name": "Universitas Esa Unggul",
+      "tag": "Education",
+      "detail": "Informatics, Cum Laude, GPA 3.70",
+      "period": "2022 to 2026"
+    }
+  ]
+}

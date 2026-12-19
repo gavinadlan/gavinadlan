@@ -1,0 +1,7 @@
+{
+  "name": "github-wrapped",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node build.mjs", "demo": "node build.mjs --demo" }
+}
