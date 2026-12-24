@@ -4,14 +4,6 @@
   <img src="wrapped/cards/hero.svg" width="100%" alt="Gavin's 2026 Wrapped" />
 </div>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/gavinadlan/"><b>LinkedIn</b></a> ·
-  <a href="https://gavinadlan.my.id"><b>Website</b></a> ·
-  <a href="https://www.instagram.com/gavin_adlan"><b>Instagram</b></a> ·
-  <a href="https://x.com/gavin_adlan"><b>X</b></a> ·
-  <a href="mailto:gavinadlanhid@gmail.com"><b>Email</b></a>
-</p>
-
 <div align="center">
   <img src="wrapped/cards/stats.svg" width="100%" alt="GitHub stats this year: contributions, streak, best month, best day, stars, top languages and coding personality" />
   <br /><br />
@@ -125,6 +117,18 @@ export const gavin: Developer = {
 </details>
 
 </details>
+
+<br />
+
+<h3 align="center">Let's talk</h3>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/gavinadlan/"><img src="wrapped/cards/btn-linkedin.svg" width="150" alt="LinkedIn" /></a>
+  <a href="https://gavinadlan.my.id/"><img src="wrapped/cards/btn-website.svg" width="150" alt="Website" /></a>
+  <a href="https://www.instagram.com/gavin_adlan"><img src="wrapped/cards/btn-instagram.svg" width="150" alt="Instagram" /></a>
+  <a href="https://x.com/gavin_adlan"><img src="wrapped/cards/btn-x.svg" width="150" alt="X / Twitter" /></a>
+  <a href="mailto:gavinadlanhid@gmail.com"><img src="wrapped/cards/btn-email.svg" width="150" alt="Email" /></a>
+</p>
 
 <br />
 

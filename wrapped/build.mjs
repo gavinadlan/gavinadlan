@@ -438,6 +438,29 @@ function career() {
   return card(1000, y + 52, P.cream, body);
 }
 
+// ─────────────────────────────── buttons ──────────────────────────────
+// Link buttons for the bottom of the README. Simple line icons drawn here (24×24 grid).
+const ICONS = {
+  linkedin: `<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="10" width="2.4" height="7" rx="1" fill="currentColor"/><circle cx="8.2" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 17v-7h2.3v1.1c.5-.8 1.4-1.3 2.5-1.3 1.9 0 2.7 1.2 2.7 3.2V17h-2.4v-3.6c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7V17z" fill="currentColor"/>`,
+  website: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="2"/>`,
+  instagram: `<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.3" fill="currentColor"/>`,
+  x: `<path d="M5 4.5h3.6L19 19.5h-3.6z" fill="currentColor"/><path d="M18.4 4.5 13.3 10.3M10.7 13.7 5.6 19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  email: `<rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+};
+
+function button(icon, label) {
+  const W = 220, H = 64;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs><style>${FONTS}
+  .m { font-family: 'WM', 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; letter-spacing: 0.14em; }
+</style></defs>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${(H - 2) / 2}" fill="${P.ink}" stroke="#34343A" stroke-width="2"/>
+<circle cx="32" cy="32" r="22" fill="${P.aqua}"/>
+<g transform="translate(20 20)" color="${P.ink}">${ICONS[icon]}</g>
+<text class="m" x="68" y="38" font-size="15" fill="${P.cream}">${esc(label.toUpperCase())}</text>
+</svg>`;
+}
+
 // ──────────────────────────────── main ────────────────────────────────
 
 const year = cfg.year ?? new Date().getUTCFullYear();
@@ -447,5 +470,8 @@ const out = here('./cards/');
 await mkdir(out, { recursive: true });
 for (const [name, fn] of Object.entries({ hero, stats, projects, career })) {
   await writeFile(new URL(`${name}.svg`, out), fn(a));
+}
+for (const [icon, label] of [['linkedin', 'LinkedIn'], ['website', 'Website'], ['instagram', 'Instagram'], ['x', 'X / Twitter'], ['email', 'Email']]) {
+  await writeFile(new URL(`btn-${icon}.svg`, out), button(icon, label));
 }
 console.log(`Wrapped ${year}${DEMO ? ' (demo)' : ''}: ${a.total} contributions, ${a.active} active days, streak ${a.longest}, "${personality(a)[0]}".`);
