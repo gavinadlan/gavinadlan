@@ -14,8 +14,8 @@
   <rect x="36.0" y="26" width="224.5" height="4" rx="2" fill="#121212"/><rect x="270.5" y="26" width="224.5" height="4" rx="2" fill="#121212"/><rect x="505.0" y="26" width="224.5" height="4" rx="2" fill="#CFC9BC"/><rect x="739.5" y="26" width="224.5" height="4" rx="2" fill="#CFC9BC"/>
   <rect x="30" y="60" width="590" height="320" rx="24" fill="#3DF5D0"/>
   <text class="m" x="60" y="108" font-size="15" fill="#121212" >CONTRIBUTIONS</text>
-  <text class="d" x="54" y="222" font-size="130" fill="#121212" style="font-weight:800">0</text>
-  <rect x="68.8" y="317.0" width="26.5" height="5.0" rx="5" fill="#121212" opacity="1"/>
+  <text class="d" x="54" y="222" font-size="130" fill="#121212" style="font-weight:800">7</text>
+  <rect x="68.8" y="248.0" width="26.5" height="74.0" rx="5" fill="#121212" opacity="1"/>
     <text class="m" x="82.1" y="352" font-size="13" fill="#121212" text-anchor="middle" opacity="1">J</text><rect x="113.0" y="317.0" width="26.5" height="5.0" rx="5" fill="#121212" opacity="0.32"/>
     <text class="m" x="126.2" y="352" font-size="13" fill="#121212" text-anchor="middle" opacity="0.6">F</text><rect x="157.2" y="317.0" width="26.5" height="5.0" rx="5" fill="#121212" opacity="0.32"/>
     <text class="m" x="170.4" y="352" font-size="13" fill="#121212" text-anchor="middle" opacity="0.6">M</text><rect x="201.3" y="317.0" width="26.5" height="5.0" rx="5" fill="#121212" opacity="0.32"/>
@@ -30,19 +30,19 @@
     <text class="m" x="567.9" y="352" font-size="13" fill="#121212" text-anchor="middle" opacity="0.6">D</text>
   <rect x="640" y="60" width="330" height="320" rx="24" fill="#F574A2"/>
   <text class="m" x="668" y="108" font-size="15" fill="#121212" >LONGEST STREAK</text>
-  <text class="d" x="662" y="236" font-size="130" fill="#121212" style="font-weight:800">0</text>
+  <text class="d" x="662" y="236" font-size="130" fill="#121212" style="font-weight:800">2</text>
   <text class="d" x="668" y="292" font-size="30" fill="#121212" >days in a row</text>
-  <text class="m" x="668" y="350" font-size="12" fill="#121212" >CURRENT STREAK: 0 DAYS</text>
+  <text class="m" x="668" y="350" font-size="12" fill="#121212" >CURRENT STREAK: 2 DAYS</text>
   
     <rect x="30" y="400" width="300" height="240" rx="24" fill="#C4B5FD"/>
     <text class="m" x="58" y="448" font-size="15" fill="#121212" >PEAK MONTH</text>
     <text class="d" x="54" y="568" font-size="56" fill="#121212" >January</text>
-    <text class="m" x="58" y="612" font-size="12" fill="#121212" >0 CONTRIBUTIONS</text>
+    <text class="m" x="58" y="612" font-size="12" fill="#121212" >7 CONTRIBUTIONS</text>
   
     <rect x="350" y="400" width="300" height="240" rx="24" fill="#FF6B3D"/>
     <text class="m" x="378" y="448" font-size="15" fill="#121212" >GO-TO DAY</text>
-    <text class="d" x="374" y="568" font-size="100" fill="#121212" >Sun</text>
-    <text class="m" x="378" y="612" font-size="12" fill="#121212" >0 ON SUNDAYS</text>
+    <text class="d" x="374" y="568" font-size="100" fill="#121212" >Sat</text>
+    <text class="m" x="378" y="612" font-size="12" fill="#121212" >4 ON SATURDAYS</text>
   
     <rect x="670" y="400" width="300" height="240" rx="24" fill="#1733E6"/>
     <text class="m" x="698" y="448" font-size="15" fill="#F3EFE6" >STARS COLLECTED</text>
@@ -51,13 +51,13 @@
   <path class="st" style="animation-delay:0s" d="M928 422 C930.88 443.12 930.88 443.12 952 446 C930.88 448.88 930.88 448.88 928 470 C925.12 448.88 925.12 448.88 904 446 C925.12 443.12 925.12 443.12 928 422 Z" fill="#3DF5D0"/>
   <text class="m" x="34" y="724" font-size="15" fill="#121212" >YOUR TOP GENRES</text>
   <text class="d" x="966" y="728" font-size="46" fill="#121212" text-anchor="end">TypeScript</text>
-  <g clip-path="url(#bar)"><rect x="30.0" y="752" width="357.2" height="26" fill="#3DF5D0"/><rect x="387.2" y="752" width="150.4" height="26" fill="#F574A2"/><rect x="537.6" y="752" width="131.6" height="26" fill="#C4B5FD"/><rect x="669.2" y="752" width="65.8" height="26" fill="#FF6B3D"/><rect x="735.0" y="752" width="235.0" height="26" fill="#9A9A9A"/></g>
-  <rect x="30" y="806" width="13" height="13" rx="3" fill="#3DF5D0"/><text class="m" x="52" y="818" font-size="13" fill="#121212" >TYPESCRIPT 38%</text><rect x="213.6" y="806" width="13" height="13" rx="3" fill="#F574A2"/><text class="m" x="235.6" y="818" font-size="13" fill="#121212" >GO 16%</text><rect x="322" y="806" width="13" height="13" rx="3" fill="#C4B5FD"/><text class="m" x="344" y="818" font-size="13" fill="#121212" >JUPYTER NOTEBOOK 14%</text><rect x="562" y="806" width="13" height="13" rx="3" fill="#FF6B3D"/><text class="m" x="584" y="818" font-size="13" fill="#121212" >JAVA 7%</text><rect x="679.8" y="806" width="13" height="13" rx="3" fill="#9A9A9A"/><text class="m" x="701.8" y="818" font-size="13" fill="#121212" >OTHER 25%</text>
+  <g clip-path="url(#bar)"><rect x="30.0" y="752" width="441.8" height="26" fill="#3DF5D0"/><rect x="471.8" y="752" width="423.0" height="26" fill="#F574A2"/><rect x="894.8" y="752" width="37.6" height="26" fill="#C4B5FD"/><rect x="932.4" y="752" width="18.8" height="26" fill="#FF6B3D"/><rect x="951.2" y="752" width="28.2" height="26" fill="#9A9A9A"/></g>
+  <rect x="30" y="806" width="13" height="13" rx="3" fill="#3DF5D0"/><text class="m" x="52" y="818" font-size="13" fill="#121212" >TYPESCRIPT 47%</text><rect x="213.6" y="806" width="13" height="13" rx="3" fill="#F574A2"/><text class="m" x="235.6" y="818" font-size="13" fill="#121212" >GO 45%</text><rect x="322" y="806" width="13" height="13" rx="3" fill="#C4B5FD"/><text class="m" x="344" y="818" font-size="13" fill="#121212" >JAVASCRIPT 4%</text><rect x="496.2" y="806" width="13" height="13" rx="3" fill="#FF6B3D"/><text class="m" x="518.2" y="818" font-size="13" fill="#121212" >SHELL 2%</text><rect x="623.4" y="806" width="13" height="13" rx="3" fill="#9A9A9A"/><text class="m" x="645.4" y="818" font-size="13" fill="#121212" >OTHER 3%</text>
   <rect x="32" y="854" width="936" height="82" rx="41" fill="none" stroke="#121212" stroke-width="3"/>
   <text class="m" x="72" y="901" font-size="14" fill="#121212" >YOUR CODING PERSONA</text>
-  <text class="d" x="928" y="910" font-size="44" fill="#121212" text-anchor="end">The Quiet Season</text>
-  <text class="d" x="500" y="974" font-size="22" fill="#4A4741" text-anchor="middle" letter-spacing="0">Resting up and plotting the next big thing.</text>
-  <circle cx="37.1" cy="1095.8" r="7.1" fill="#E2DCCF" />
+  <text class="d" x="928" y="910" font-size="44" fill="#121212" text-anchor="end">The Weekend Warrior</text>
+  <text class="d" x="500" y="974" font-size="22" fill="#4A4741" text-anchor="middle" letter-spacing="0">57% of your work landed on weekends.</text>
+  <circle cx="37.1" cy="1095.8" r="7.1" fill="#1733E6" opacity="0.8"/><circle cx="37.1" cy="1113.5" r="7.1" fill="#1733E6" opacity="1"/>
   <text class="m" x="34" y="1172" font-size="12" fill="#7A766E" >GITHUB.COM/GAVINADLAN</text>
-  <text class="m" x="966" y="1172" font-size="12" fill="#7A766E" text-anchor="end">1 JAN TO 1 JAN 2027</text>
+  <text class="m" x="966" y="1172" font-size="12" fill="#7A766E" text-anchor="end">1 JAN TO 2 JAN 2027</text>
 </g></svg>
